@@ -1,0 +1,487 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/15/2026 8:26:52 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="WIN-R2HTMOFGAGL"
+  DTS:CreatorName="WIN-R2HTMOFGAGL\User"
+  DTS:DTSID="{63FA5494-1625-47BF-866E-2B74BB8A3E9F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1058"
+  DTS:ObjectName="Init_DimDate_and_Default_Rows"
+  DTS:PackageType="5"
+  DTS:VersionBuild="19"
+  DTS:VersionGUID="{775FB6E4-97DC-4DC0-AF29-7183C9C18081}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E9951615-6BB0-47F1-AE74-A149077EFBE7}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LogId">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ED425136-5A04-42D0-B8BD-7E1655291A74}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsInserted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SEQ_Init_Default_Rows"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{09770DEE-93C8-4BEC-BF9D-C44857E56940}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ_Init_Default_Rows">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Init_Default_Rows\SQL_Init_Default_Rows"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7364CD20-DF60-4141-877A-5D71DF03F57D}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Init_Default_Rows"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;DECLARE @Inserted INT = 0;&#xA;&#xA;-- 1. Dim_Leave_Type&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Leave_Type WHERE leave_type_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Leave_Type ON;&#xA;    INSERT INTO dbo.Dim_Leave_Type (&#xA;        leave_type_surr_id, leave_type_name, source_system, source_entity, updated_at&#xA;    )&#xA;    VALUES (-1, N'NA', N'SYSTEM', N'DEFAULT', NULL);&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Leave_Type OFF;&#xA;END;&#xA;&#xA;-- 2. Dim_Accrual_Type&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Accrual_Type WHERE accrual_type_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Accrual_Type ON;&#xA;    INSERT INTO dbo.Dim_Accrual_Type (&#xA;        accrual_type_surr_id, accrual_type_name, source_system, source_entity, updated_at&#xA;    )&#xA;    VALUES (-1, N'NA', N'SYSTEM', N'DEFAULT', NULL);&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Accrual_Type OFF;&#xA;END;&#xA;&#xA;-- 3. Dim_Payment_Type&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Payment_Type WHERE payment_type_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Payment_Type ON;&#xA;    INSERT INTO dbo.Dim_Payment_Type (&#xA;        payment_type_surr_id, payment_type_name, source_system, source_entity, updated_at&#xA;    )&#xA;    VALUES (-1, N'NA', N'SYSTEM', N'DEFAULT', NULL);&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Payment_Type OFF;&#xA;END;&#xA;&#xA;-- 4. Dim_Position&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Position WHERE position_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Position ON;&#xA;    INSERT INTO dbo.Dim_Position (&#xA;        position_surr_id, position_name, position_code, description,&#xA;        position_src_id, source_system, source_entity, updated_at&#xA;    )&#xA;    VALUES (-1, N'NA', 'NA', N'NA', -1, N'SYSTEM', N'DEFAULT', NULL);&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Position OFF;&#xA;END;&#xA;&#xA;-- 5. Dim_Department&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Department WHERE department_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Department ON;&#xA;    INSERT INTO dbo.Dim_Department (&#xA;        department_surr_id, department_name, department_code, description,&#xA;        location_src_id, office_code, city, street, building,&#xA;        department_src_id, source_system, source_entity, updated_at&#xA;    )&#xA;    VALUES (-1, N'NA', 'NA', N'NA', -1, -1, N'NA', N'NA', N'NA', -1, N'SYSTEM', N'DEFAULT', NULL);&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Department OFF;&#xA;END;&#xA;&#xA;-- 6. Dim_Employee&#xA;IF NOT EXISTS (SELECT 1 FROM dbo.Dim_Employee WHERE employee_surr_id = -1)&#xA;BEGIN&#xA;    SET IDENTITY_INSERT dbo.Dim_Employee ON;&#xA;    INSERT INTO dbo.Dim_Employee (&#xA;        employee_surr_id, first_name, last_name, middle_name, birth_date, gender,&#xA;        tax_id, hire_date, employment_status, employment_type, payment_model,&#xA;        base_wage_rate, valid_from, valid_to, is_active,&#xA;        employee_src_id, source_system, source_entity&#xA;    )&#xA;    VALUES (&#xA;        -1, N'NA', N'NA', N'NA', '1900-01-01', N'NA',&#xA;        'NA', '1900-01-01', N'NA', N'NA', N'NA',&#xA;        0.00, '1900-01-01', '9999-12-31', N'Так',&#xA;        -1, N'SYSTEM', N'DEFAULT'&#xA;    );&#xA;    SET @Inserted += @@ROWCOUNT;&#xA;    SET IDENTITY_INSERT dbo.Dim_Employee OFF;&#xA;END;&#xA;&#xA;SELECT @Inserted AS RowsInserted;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::RowsInserted" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Init_Default_Rows\SQL_Log_Start_Defaults"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{4F933D7A-5B6A-4750-9411-1FC3CC62DC75}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Log_Start_Defaults"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;INSERT INTO etl.ETL_Execution_Log (&#xA;    process_name, target_table, start_time, status,&#xA;    rows_read, rows_inserted, rows_updated&#xA;)&#xA;VALUES (&#xA;    N'Init_Default_Rows', N'DWH_* (технічні записи -1)',&#xA;    SYSDATETIME(), N'Виконується', 0, 0, 0&#xA;);&#xA;&#xA;SELECT CAST(SCOPE_IDENTITY() AS BIGINT) AS LogId;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::LogId" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Init_Default_Rows\SQL_Log_Success_DimDate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{e6e7b2f8-c50b-47d0-8a66-aae6936edb1e}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Log_Success_DimDate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="DECLARE @RowsInserted INT = ?;&#xA;DECLARE @LogId BIGINT = ?;&#xA;&#xA;UPDATE etl.ETL_Execution_Log&#xA;SET&#xA;    end_time         = SYSDATETIME(),&#xA;    duration_seconds = DATEDIFF(SECOND, start_time, SYSDATETIME()),&#xA;    status           = N'Успішно',&#xA;    rows_inserted    = @RowsInserted,&#xA;    updated_at       = SYSDATETIME()&#xA;WHERE log_id = @LogId;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::RowsInserted"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::LogId"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="20"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{77B2E5D1-33F4-4768-879B-ABA1A7AC933C}"
+          DTS:From="Package\SEQ_Init_Default_Rows\SQL_Log_Start_Defaults"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ_Init_Default_Rows\SQL_Init_Default_Rows" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{BC9E644C-8FEE-498C-BFE1-F1DA6E304C8B}"
+          DTS:From="Package\SEQ_Init_Default_Rows\SQL_Init_Default_Rows"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\SEQ_Init_Default_Rows\SQL_Log_Success_DimDate" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ_Load_Dim_Date"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{D8A18E1A-BD16-4544-9944-81DAA7BA0F87}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ_Load_Dim_Date">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Load_Dim_Date\SQL_Load_Dim_Date"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3D95FD5A-EB07-4FC0-A4A9-5F918ACD2623}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Load_Dim_Date"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;;WITH DatesCTE AS (&#xA;    SELECT CAST('2015-01-01' AS DATE) AS full_date&#xA;    UNION ALL&#xA;    SELECT DATEADD(DAY, 1, full_date)&#xA;    FROM DatesCTE&#xA;    WHERE full_date &lt; '2050-12-31'&#xA;),&#xA;CalendarCalc AS (&#xA;    SELECT&#xA;        d.full_date,&#xA;        YEAR(d.full_date)  AS [year],&#xA;        MONTH(d.full_date) AS [month],&#xA;        DAY(d.full_date)   AS [day],&#xA;        DATEDIFF(DAY, CONVERT(DATE, '19000101', 112), d.full_date) % 7 AS dow_zero_based&#xA;    FROM DatesCTE d&#xA;)&#xA;INSERT INTO dbo.Dim_Date (&#xA;    date_id, full_date, [day], [month], month_name,&#xA;    [quarter], [year], day_of_week, day_name, is_working_day&#xA;)&#xA;SELECT&#xA;    c.[year] * 10000 + c.[month] * 100 + c.[day] AS date_id,&#xA;    c.full_date,&#xA;    c.[day],&#xA;    c.[month],&#xA;    CASE c.[month]&#xA;        WHEN 1  THEN N'Січень'&#xA;        WHEN 2  THEN N'Лютий'&#xA;        WHEN 3  THEN N'Березень'&#xA;        WHEN 4  THEN N'Квітень'&#xA;        WHEN 5  THEN N'Травень'&#xA;        WHEN 6  THEN N'Червень'&#xA;        WHEN 7  THEN N'Липень'&#xA;        WHEN 8  THEN N'Серпень'&#xA;        WHEN 9  THEN N'Вересень'&#xA;        WHEN 10 THEN N'Жовтень'&#xA;        WHEN 11 THEN N'Листопад'&#xA;        WHEN 12 THEN N'Грудень'&#xA;    END AS month_name,&#xA;    DATEPART(QUARTER, c.full_date) AS [quarter],&#xA;    c.[year],&#xA;    c.dow_zero_based + 1 AS day_of_week,&#xA;    CASE c.dow_zero_based&#xA;        WHEN 0 THEN N'Понеділок'&#xA;        WHEN 1 THEN N'Вівторок'&#xA;        WHEN 2 THEN N'Середа'&#xA;        WHEN 3 THEN N'Четвер'&#xA;        WHEN 4 THEN N'П''ятниця'&#xA;        WHEN 5 THEN N'Субота'&#xA;        WHEN 6 THEN N'Неділя'&#xA;    END AS day_name,&#xA;    CAST(&#xA;        CASE&#xA;            WHEN c.dow_zero_based &gt;= 5 THEN 0&#xA;            WHEN c.full_date &lt; '2022-02-24' AND (&#xA;                   (c.[month] = 1  AND c.[day] = 1)&#xA;                OR (c.[month] = 1  AND c.[day] = 7)&#xA;                OR (c.[month] = 3  AND c.[day] = 8)&#xA;                OR (c.[month] = 5  AND c.[day] = 1)&#xA;                OR (c.[month] = 5  AND c.[day] = 2  AND c.[year] &lt;= 2017)&#xA;                OR (c.[month] = 5  AND c.[day] = 9)&#xA;                OR (c.[month] = 6  AND c.[day] = 28)&#xA;                OR (c.[month] = 8  AND c.[day] = 24)&#xA;                OR (c.[month] = 10 AND c.[day] = 14 AND c.[year] &gt;= 2015)&#xA;                OR (c.[month] = 12 AND c.[day] = 25 AND c.[year] &gt;= 2017)&#xA;            ) THEN 0&#xA;            ELSE 1&#xA;        END AS BIT&#xA;    ) AS is_working_day&#xA;FROM CalendarCalc c&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1&#xA;    FROM dbo.Dim_Date tgt&#xA;    WHERE tgt.date_id = c.[year] * 10000 + c.[month] * 100 + c.[day]&#xA;)&#xA;OPTION (MAXRECURSION 0);&#xA;&#xA;SELECT CAST(@@ROWCOUNT AS INT) AS RowsInserted;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::RowsInserted" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Load_Dim_Date\SQL_Log_Start_DimDate"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{BE79CBEB-7D24-485D-A5E7-AD5330B70A40}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Log_Start_DimDate"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;&#xA;INSERT INTO etl.ETL_Execution_Log (&#xA;    process_name, target_table, start_time, status,&#xA;    rows_read, rows_inserted, rows_updated&#xA;)&#xA;VALUES (&#xA;    N'Init_Dim_Date', N'dbo.Dim_Date',&#xA;    SYSDATETIME(), N'Виконується', 0, 0, 0&#xA;);&#xA;&#xA;SELECT CAST(SCOPE_IDENTITY() AS BIGINT) AS LogId;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::LogId" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_Load_Dim_Date\SQL_Log_Success_Defaults"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{056A9306-C3AB-4831-BBDA-9DF98433B996}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Log_Success_Defaults"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="DECLARE @RowsInserted INT = ?;&#xA;DECLARE @LogId BIGINT = ?;&#xA;&#xA;UPDATE etl.ETL_Execution_Log&#xA;SET&#xA;    end_time         = SYSDATETIME(),&#xA;    duration_seconds = DATEDIFF(SECOND, start_time, SYSDATETIME()),&#xA;    status           = N'Успішно',&#xA;    rows_inserted    = @RowsInserted,&#xA;    updated_at       = SYSDATETIME()&#xA;WHERE log_id = @LogId;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::RowsInserted"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::LogId"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="20"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ_Load_Dim_Date.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{629DC6F6-E22F-41E5-8183-BA2B14E4F197}"
+          DTS:From="Package\SEQ_Load_Dim_Date\SQL_Log_Start_DimDate"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ_Load_Dim_Date\SQL_Load_Dim_Date" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ_Load_Dim_Date.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{C7B425E8-F560-4226-A786-B15E59371845}"
+          DTS:From="Package\SEQ_Load_Dim_Date\SQL_Load_Dim_Date"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\SEQ_Load_Dim_Date\SQL_Log_Success_Defaults" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8A826E54-3FD3-409A-95B8-4188F41F9223}"
+      DTS:From="Package\SEQ_Load_Dim_Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SEQ_Init_Default_Rows" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{4D1573CF-76D3-414D-8502-FEB97DC559B7}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{360EA6A2-3FCA-4E70-B5F2-C345C3B49342}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL_Log_Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{04E46806-3893-44D8-9442-F2477702EC92}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL_Log_Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+              SQLTask:SqlStatementSource="DECLARE @ErrMsg NVARCHAR(MAX) = ?;&#xA;DECLARE @LogId BIGINT = ?;&#xA;&#xA;UPDATE etl.ETL_Execution_Log&#xA;SET&#xA;    end_time         = SYSDATETIME(),&#xA;    duration_seconds = DATEDIFF(SECOND, start_time, SYSDATETIME()),&#xA;    status           = N'Помилка',&#xA;    error_message    = @ErrMsg,&#xA;    updated_at       = SYSDATETIME()&#xA;WHERE log_id = @LogId&#xA;  AND status = N'Виконується';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::LogId"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="20"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\SEQ_Init_Default_Rows\SQL_Init_Default_Rows"
+          TopLeft="87.4730166518635,83.4091500437842" />
+        <NodeLayout
+          Size="192.8,41.6"
+          Id="Package\SEQ_Init_Default_Rows\SQL_Log_Start_Defaults"
+          TopLeft="81.1238102891413,12.2849670707629" />
+        <NodeLayout
+          Size="208.8,41.6"
+          Id="Package\SEQ_Init_Default_Rows\SQL_Log_Success_DimDate"
+          TopLeft="74.6952388468852,162.988235107776" />
+        <EdgeLayout
+          Id="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint]"
+          TopLeft="179.898413470502,53.8849670707629">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.5241829730213"
+              Start="0,0"
+              End="0,22.0241829730213">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.0241829730213" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint 1]"
+          TopLeft="180.684127749374,125.009150043784">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.9790850639918"
+              Start="0,0"
+              End="0,30.4790850639918">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4790850639918" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="341.6,271.2"
+          Size="341.6,314.4"
+          Id="Package\SEQ_Init_Default_Rows"
+          TopLeft="198.412698835067,358.562091188975" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\SEQ_Load_Dim_Date\SQL_Load_Dim_Date"
+          TopLeft="38.0285720170151,78.8705881226846" />
+        <NodeLayout
+          Size="195.2,41.6"
+          Id="Package\SEQ_Load_Dim_Date\SQL_Log_Start_DimDate"
+          TopLeft="29.785714337412,6.98823524451584" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\SEQ_Load_Dim_Date\SQL_Log_Success_Defaults"
+          TopLeft="19.457143406053,143.105882184027" />
+        <EdgeLayout
+          Id="Package\SEQ_Load_Dim_Date.PrecedenceConstraints[Constraint]"
+          TopLeft="127.107143177214,48.5882352445158">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.2823528781688"
+              Start="0,0"
+              End="0,22.7823528781688">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.7823528781688" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ_Load_Dim_Date.PrecedenceConstraints[Constraint 1]"
+          TopLeft="124.942857711534,120.470588122685">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,22.6352940613424"
+              Start="0,0"
+              End="0,15.1352940613424">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1352940613424" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="259.2,248"
+          Size="259.2,291.2"
+          Id="Package\SEQ_Load_Dim_Date"
+          TopLeft="238.571429079285,7.8169934572004" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="368.692063957176,299.0169934572">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.5450977317743"
+              Start="0,0"
+              End="0,52.0450977317743">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.0450977317743" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package.EventHandlers[OnError]\SQL_Log_Error"
+          TopLeft="346.999992956009,68.1764693363831" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
