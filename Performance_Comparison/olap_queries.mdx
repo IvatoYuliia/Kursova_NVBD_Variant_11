@@ -1,0 +1,41 @@
+﻿-- Зріз «Рік × Місто»
+SELECT
+    {
+        [Measures].[Gross Amount],
+        [Measures].[Net Amount],
+        [Measures].[Unique Employees Count],
+        [Measures].[Overtime Hours]
+    } ON COLUMNS,
+    NONEMPTY(
+        [Dim Date].[Year].[Year].Members *
+        [Dim Department].[City].[City].Members,
+        { [Measures].[Gross Amount] }
+    ) ON ROWS
+FROM [Payroll DWH];
+
+-- ТОП-10 посад
+SELECT
+    {
+        [Measures].[Actual Hours],
+        [Measures].[Overtime Hours],
+        [Measures].[Overtime Percentage]
+    } ON COLUMNS,
+    TopCount(
+        EXCEPT([Dim Position].[Position Name].[Position Name].Members, {[Dim Position].[Position Name].[All]}),
+        10,
+        [Measures].[Overtime Hours]
+    ) ON ROWS
+FROM [Payroll DWH];
+
+-- Time Intelligence за 2025 рік
+SELECT
+    {
+        [Measures].[Gross Amount],
+        [Measures].[YTD Gross Amount],
+        [Measures].[Payroll YoY Growth %]
+    } ON COLUMNS,
+    NON EMPTY Descendants(
+        [Dim Date].[Calendar].[Year].&[2025],
+        [Dim Date].[Calendar].[Month]
+    ) ON ROWS
+FROM [Payroll DWH];
