@@ -11,8 +11,8 @@
   DTS:LocaleID="1058"
   DTS:ObjectName="Load_Dim"
   DTS:PackageType="5"
-  DTS:VersionBuild="65"
-  DTS:VersionGUID="{84FDF87C-0D51-4553-9B58-7E44EE309FA2}">
+  DTS:VersionBuild="69"
+  DTS:VersionGUID="{A0455008-E551-487A-B515-6E2DF47B843C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -8872,37 +8872,37 @@ FROM dbo.positions;</property>
           PanelSize="275.2,254.4"
           Size="275.2,297.6"
           Id="Package\SEQ_Load_Dim_Department"
-          TopLeft="59.4857135710666,481.664052148681" />
+          TopLeft="445.200000106437,473.252287450172" />
         <NodeLayout
           Size="201.6,41.6"
           Id="Package\SEQ_Load_Dim_Employee\DFT_Load_Dim_Employee"
-          TopLeft="35.0142862639562,175.008823256099" />
+          TopLeft="53.7642863038701,175.008823256099" />
         <NodeLayout
           Size="233.6,41.6"
           Id="Package\SEQ_Load_Dim_Employee\SQL_Initial_Load_Dim_Employee"
-          TopLeft="16.8785715939288,18.9764705346116" />
+          TopLeft="35.6285716338427,18.9764705346116" />
         <NodeLayout
           Size="200,41.6"
           Id="Package\SEQ_Load_Dim_Employee\SQL_Log_Start_Employee"
-          TopLeft="32.8214286295888,91.8470586231113" />
+          TopLeft="51.5714286695027,91.8470586231113" />
         <NodeLayout
           Size="214.4,41.6"
           Id="Package\SEQ_Load_Dim_Employee\SQL_Log_Success_Employee"
-          TopLeft="30.3714291112156,251.479411424365" />
+          TopLeft="49.1214291511294,251.479411424365" />
         <EdgeLayout
           Id="Package\SEQ_Load_Dim_Employee.PrecedenceConstraints[Constraint]"
-          TopLeft="134.317857446773,133.447058623111">
+          TopLeft="153.067857486687,133.447058623111">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,41.561764632988"
+              EndConnector="0,41.5617646329879"
               Start="0,0"
-              End="0,34.061764632988">
+              End="0,34.0617646329879">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.061764632988" />
+                    End="0,34.0617646329879" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8913,18 +8913,18 @@ FROM dbo.positions;</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SEQ_Load_Dim_Employee.PrecedenceConstraints[Constraint 1]"
-          TopLeft="136.692857687586,216.608823256099">
+          TopLeft="155.4428577275,216.608823256099">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.8705881682655"
+              EndConnector="0,34.8705881682654"
               Start="0,0"
-              End="0,27.3705881682655">
+              End="0,27.3705881682654">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,27.3705881682655" />
+                    End="0,27.3705881682654" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8935,18 +8935,18 @@ FROM dbo.positions;</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SEQ_Load_Dim_Employee.PrecedenceConstraints[Constraint 2]"
-          TopLeft="133.250000111759,60.5764705346116">
+          TopLeft="152.000000151673,60.5764705346116">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,31.2705880884996"
+              EndConnector="0,31.2705880884995"
               Start="0,0"
-              End="0,23.7705880884996">
+              End="0,23.7705880884995">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.7705880884996" />
+                    End="0,23.7705880884995" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -8958,10 +8958,10 @@ FROM dbo.positions;</property>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="295.2,348"
-          Size="295.2,391.2"
+          PanelSize="295.2,316"
+          Size="295.2,359.2"
           Id="Package\SEQ_Load_Dim_Employee"
-          TopLeft="47.2714276477084,818.199346318276" />
+          TopLeft="432.985714183079,809.787581619767" />
         <NodeLayout
           Size="192.8,41.6"
           Id="Package\SEQ_Load_Dim_Position\DFT_Load_Dim_Position"
@@ -9021,24 +9021,24 @@ FROM dbo.positions;</property>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="280,272"
-          Size="280,315.2"
+          PanelSize="280,268"
+          Size="280,311.2"
           Id="Package\SEQ_Load_Dim_Position"
-          TopLeft="60,129.64640552823" />
+          TopLeft="445.71428653537,125.058170238134" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="198.542856785533,444.84640552823">
+          TopLeft="584.257143320904,436.258170238134">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,36.8176466204511"
+              EndConnector="0,36.9941172120378"
               Start="0,0"
-              End="0,29.3176466204511">
+              End="0,29.4941172120378">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,29.3176466204511" />
+                    End="0,29.4941172120378" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -9049,18 +9049,18 @@ FROM dbo.positions;</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="195.978570609388,779.264052148681">
+          TopLeft="581.692857144758,770.852287450172">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,38.935294169595"
+              EndConnector="0,38.9352941695951"
               Start="0,0"
-              End="0,31.435294169595">
+              End="0,31.4352941695951">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,31.435294169595" />
+                    End="0,31.4352941695951" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>

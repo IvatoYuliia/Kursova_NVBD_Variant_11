@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="WIN-R2HTMOFGAGL_LOCALHOST.PayrollDWH.sa"
+  DTS:DTSID="{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=WIN-R2HTMOFGAGL\LOCALHOST;User ID=sa;Initial Catalog=PayrollDWH;Provider=SQLOLEDB.1;Persist Security Info=True;Auto Translate=False;Application Name=SSIS-DWH_SSIS-{77E54A7F-88BA-4C3B-AF52-1C1F7C8BA23E}WIN-R2HTMOFGAGL\LOCALHOST.PayrollDWH.sa;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAlCmqRhngPUiibcozoJmEVwAAAAACAAAAAAAQZgAAAAEAACAAAADHUsi8o6nQcwrY+yXIwCV15r8G01Mc4Fbmo80NXAtoowAAAAAOgAAAAAIAACAAAAB5vuixsdeqlB6Uq345TTBjFPjyR+I/NuTwCg//SkQWxHAAAADDrm1myzDaXl6n5olr/HyplLioLpsr2MbZiImDkk5GRDkfphz5MAelfVOxyoLw6d9X45ipElY+qsUAPOzQXXF39suVWkYysxVsrY7HGiiIlEFtR7FU0zLZVvJF0c3R5ej7JQMDejx0zMATz7Kf7OAMQAAAAL/lEqvViR8L+KUQcg9Tmkj+/K357gqe+IuKKhe//J7jQ6JymEkRcm0zjKRVq3vCxHCaVA5UZd+JOaz+Hy0REPM=</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

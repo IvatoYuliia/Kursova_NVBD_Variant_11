@@ -11,8 +11,8 @@
   DTS:LocaleID="1058"
   DTS:ObjectName="Init_DimDate_and_Default_Rows"
   DTS:PackageType="5"
-  DTS:VersionBuild="19"
-  DTS:VersionGUID="{775FB6E4-97DC-4DC0-AF29-7183C9C18081}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{943CDB03-D3B4-444C-82D5-43B3B5B31635}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -323,18 +323,18 @@
         <NodeLayout
           Size="189.6,41.6"
           Id="Package\SEQ_Init_Default_Rows\SQL_Init_Default_Rows"
-          TopLeft="87.4730166518635,83.4091500437842" />
+          TopLeft="41.1011344669824,87.2933703951879" />
         <NodeLayout
           Size="192.8,41.6"
           Id="Package\SEQ_Init_Default_Rows\SQL_Log_Start_Defaults"
-          TopLeft="81.1238102891413,12.2849670707629" />
+          TopLeft="34.7519281042602,16.1691874221666" />
         <NodeLayout
           Size="208.8,41.6"
           Id="Package\SEQ_Init_Default_Rows\SQL_Log_Success_DimDate"
-          TopLeft="74.6952388468852,162.988235107776" />
+          TopLeft="28.3233566620042,166.87245545918" />
         <EdgeLayout
           Id="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint]"
-          TopLeft="179.898413470502,53.8849670707629">
+          TopLeft="133.526531285621,57.7691874221666">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -356,18 +356,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\SEQ_Init_Default_Rows.PrecedenceConstraints[Constraint 1]"
-          TopLeft="180.684127749374,125.009150043784">
+          TopLeft="134.312245564493,128.893370395188">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,37.9790850639918"
+              EndConnector="0,37.979085063992"
               Start="0,0"
-              End="0,30.4790850639918">
+              End="0,30.479085063992">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30.4790850639918" />
+                    End="0,30.479085063992" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -379,10 +379,10 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="341.6,271.2"
-          Size="341.6,314.4"
+          PanelSize="264,232"
+          Size="264,275.2"
           Id="Package\SEQ_Init_Default_Rows"
-          TopLeft="198.412698835067,358.562091188975" />
+          TopLeft="238.301381665805,390.84967286002" />
         <NodeLayout
           Size="177.6,41.6"
           Id="Package\SEQ_Load_Dim_Date\SQL_Load_Dim_Date"
@@ -442,24 +442,24 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="259.2,248"
-          Size="259.2,291.2"
+          PanelSize="259.2,216.8"
+          Size="259.2,260"
           Id="Package\SEQ_Load_Dim_Date"
-          TopLeft="238.571429079285,7.8169934572004" />
+          TopLeft="240.158730669966,80.039215616117" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="368.692063957176,299.0169934572">
+          TopLeft="370.030056167885,340.039215616117">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,59.5450977317743"
+              EndConnector="0,50.8104572439029"
               Start="0,0"
-              End="0,52.0450977317743">
+              End="0,43.3104572439029">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,52.0450977317743" />
+                    End="0,43.3104572439029" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
